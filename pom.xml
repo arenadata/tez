@@ -24,7 +24,7 @@
   <groupId>org.apache.tez</groupId>
   <artifactId>tez</artifactId>
   <packaging>pom</packaging>
-  <version>0.10.5.3-4.5.0-1</version>
+  <version>0.10.5.4-4.6.0-0-SNAPSHOT</version>
   <name>tez</name>
 
   <licenses>
@@ -40,6 +40,7 @@
   </organization>
 
   <properties>
+    <curator.version>5.9.0.4-4.6.0-0-SNAPSHOT</curator.version>
     <!-- Build Properties -->
     <maven.compiler.source>1.8</maven.compiler.source>
     <maven.compiler.target>1.8</maven.compiler.target>
@@ -58,7 +59,7 @@
 
     <!--dependency versions in alphabetical order-->
     <asynchttpclient.version>2.16.1</asynchttpclient.version>
-    <bouncycastle.version>1.85</bouncycastle.version>
+    <bouncycastle.version>1.86</bouncycastle.version>
     <build-helper-maven-plugin.version>1.8</build-helper-maven-plugin.version>
     <buildnumber-maven-plugin.version>1.1</buildnumber-maven-plugin.version>
     <checkstyle.version>8.35</checkstyle.version>
@@ -72,9 +73,9 @@
     <dependency-check-maven.version>3.2.0</dependency-check-maven.version>
     <findbugs-maven-plugin.version>3.0.5</findbugs-maven-plugin.version>
     <frontend-maven-plugin.version>1.15.0</frontend-maven-plugin.version>
-    <guava.version>33.5.0-jre</guava.version>
-    <hadoop.version>3.4.3.3-4.5.0-1</hadoop.version>
-    <jackson.version>2.18.10</jackson.version>
+    <guava.version>33.7.2-jre</guava.version>
+    <hadoop.version>3.4.3.4-4.6.0-0-SNAPSHOT</hadoop.version>
+    <jackson.version>2.18.13</jackson.version>
     <jdk.tools.version>1.8</jdk.tools.version>
     <jersey.version>1.19.4</jersey.version>
     <jettison.version>1.5.4</jettison.version>
@@ -89,7 +90,7 @@
     <maven-site-plugin.version>3.12.1</maven-site-plugin.version>
     <metrics-core.version>3.1.0</metrics-core.version>
     <mockito-core.version>4.3.1</mockito-core.version>
-    <netty.version>4.1.137.Final</netty.version>
+    <netty.version>4.1.142.Final</netty.version>
     <pig.version>0.13.0</pig.version>
     <protobuf.version>3.25.9</protobuf.version>
     <protoc-jar-maven-plugin.version>3.11.4</protoc-jar-maven-plugin.version>
@@ -99,7 +100,7 @@
     <scm.url>scm:git:https://gitbox.apache.org/repos/asf/tez.git</scm.url>
     <servlet-api.version>3.1.0</servlet-api.version>
     <slf4j.version>1.7.36</slf4j.version>
-    <snappy-java.version>1.1.10.4</snappy-java.version>
+    <snappy-java.version>1.1.10.12</snappy-java.version>
     <test.build.data>${project.build.directory}/tmp</test.build.data>
     <wro4j-maven-plugin.version>1.7.9</wro4j-maven-plugin.version>
 
@@ -161,6 +162,34 @@
 
   <dependencyManagement>
     <dependencies>
+      <!-- Keep the AHC and Hadoop transitive modules compatible with netty-all. -->
+      <dependency>
+        <groupId>io.netty</groupId>
+        <artifactId>netty-bom</artifactId>
+        <version>${netty.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.curator</groupId>
+        <artifactId>curator-client</artifactId>
+        <version>${curator.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.curator</groupId>
+        <artifactId>curator-framework</artifactId>
+        <version>${curator.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.curator</groupId>
+        <artifactId>curator-recipes</artifactId>
+        <version>${curator.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.avro</groupId>
+        <artifactId>avro</artifactId>
+        <version>1.11.5</version>
+      </dependency>
       <dependency>
         <groupId>org.apache.tez</groupId>
         <artifactId>hadoop-shim</artifactId>
@@ -794,11 +823,6 @@
         <groupId>com.sun.jersey</groupId>
         <artifactId>jersey-client</artifactId>
        <version>${jersey.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>com.sun.jersey</groupId>
-        <artifactId>jersey-json</artifactId>
-        <version>${jersey.version}</version>
       </dependency>
       <dependency>
         <groupId>com.github.pjfanning</groupId>
