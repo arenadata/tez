@@ -50,6 +50,18 @@
               <exclude>org.apache.tez:*</exclude>
             </excludes>
           </dependencySet>
+          <!-- Hadoop provides Netty, but not these AHC runtime dependencies. -->
+          <dependencySet>
+            <unpack>false</unpack>
+            <scope>runtime</scope>
+            <outputDirectory>/lib</outputDirectory>
+            <useTransitiveDependencies>true</useTransitiveDependencies>
+            <includes>
+              <include>org.asynchttpclient:async-http-client-netty-utils</include>
+              <include>com.typesafe.netty:netty-reactive-streams</include>
+              <include>org.reactivestreams:reactive-streams</include>
+            </includes>
+          </dependencySet>
         </dependencySets>
       </binaries>
     </moduleSet>
